@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import Home from "./assets/pages/Home";
+import NotFound from "./assets/pages/NotFound";
 import Login from "./assets/pages/Login";
 import ForgotPassword from "./assets/pages/ForgotPassword";
 import ResetPassword from "./assets/pages/ResetPassword";
@@ -55,7 +56,7 @@ function App({ classN }: { classN: string }) {
             <Route path="/stats" element={<Stats />} />
           </Route>
         </Route>
-        <Route path="*" element={<div>404 Not Found</div>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );
