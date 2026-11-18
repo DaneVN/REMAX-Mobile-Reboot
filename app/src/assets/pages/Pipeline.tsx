@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getPipelineDeals, type PipelineDeal } from "../../lib/pipeline";
 import { AgentCommission } from "../utils/CommissionCalculator";
 import type { CalculatorData } from "../components/Calculator/CalculatorCard";
@@ -177,6 +178,7 @@ const DEFAULT_SETTINGS: DeductionSettings = {
 // ---------------------------------------------------------------------------
 
 export default function Pipeline() {
+  const navigate = useNavigate();
   const [deals, setDeals] = useState<PipelineDeal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -755,7 +757,7 @@ export default function Pipeline() {
                       className={`sticky left-0 z-10 ${rowBg} px-3 py-2 font-medium hover:underline cursor-pointer`}
                       onClick={() => {
                         // Navigate to the deal's edit page
-                        window.location.href = `/deals/${deal.id}/edit`;
+                        navigate(`/deals/${deal.id}/edit`);
                       }}
                     >
                       {deal.propertyAddress}

@@ -128,9 +128,7 @@ function ArchivedDeals() {
                 deal.firstBuyerName,
               )}
             </p>{" "}
-            <p className="text-sm capitalize">
-              {deal.deal_type} · {deal.status.replace("_", " ")}
-            </p>
+            <p className="text-sm capitalize">{deal.deal_type} · Archived</p>
             {isAdmin && (
               <p className="text-sm">
                 <span className="font-semibold">Agent:</span> {deal.agentNames}
