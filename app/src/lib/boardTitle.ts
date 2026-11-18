@@ -7,6 +7,7 @@ export function getBoardTitle(
   propertyAddress: string,
   firstBuyerName: string | null,
 ): string {
-  if (representing === "buyer" && firstBuyerName) return firstBuyerName;
-  return propertyAddress || "Unknown Address";
+  if (representing === "buyer" && firstBuyerName)
+    return propertyAddress ? firstBuyerName : `${firstBuyerName} (Address TBC)`;
+  return propertyAddress || "Address TBC";
 }

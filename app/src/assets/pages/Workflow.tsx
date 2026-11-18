@@ -1,3 +1,4 @@
+import { getBoardTitle as sharedBoardTitle } from "../../lib/boardTitle";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
@@ -64,6 +65,13 @@ function Workflow() {
       .finally(() => setLoading(false));
   }, [dealId]);
 
+  // Re-read the board after a cascading date shift (siblings changed in the
+  // database) -- updates in place instead of reloading the whole page.
+  function refreshBoard() {
+    if (!dealId) return;
+    getWorkflowBoardByDeal(dealId).then(setBoard);
+  }
+
   // ── Load deal (representing + property_address) ────────────────────────────
   useEffect(() => {
     if (!dealId) return;
@@ -123,8 +131,11 @@ function Workflow() {
   // both   → property address (board originated as a seller deal)
   function getBoardTitle(): string {
     if (!deal) return "Loading…";
-    if (deal.representing === "buyer" && firstBuyerName) return firstBuyerName;
-    return deal.property_address || "Unknown Address";
+    return sharedBoardTitle(
+      deal.representing,
+      deal.property_address,
+      firstBuyerName,
+    );
   }
 
   // ── Task saved handler ─────────────────────────────────────────────────────
@@ -231,10 +242,7 @@ function Workflow() {
             open={addTaskOpen}
             onClose={() => setAddTaskOpen(false)}
             onTaskAdded={handleTaskAdded}
-            onSiblingShifted={() => {
-              // if task edit is saved, reload page
-              window.location.reload();
-            }}
+            onSiblingShifted={refreshBoard}
           />
         </div>
         {/* Column Headers */}
@@ -318,10 +326,7 @@ function Workflow() {
             task={selectedTask}
             boardId={board.id}
             onClose={() => setSelectedTask(null)}
-            onSiblingsShifted={() => {
-              // if task edit is saved, reload page
-              window.location.reload();
-            }}
+            onSiblingsShifted={refreshBoard}
             onDeleted={deleteTask}
             onSaved={(updatedTask) => {
               handleTaskSaved(updatedTask);
