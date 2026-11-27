@@ -161,7 +161,10 @@ function AddTaskModal({
             <span className="text-sm font-medium">Stage</span>
             <select
               value={stage}
-              onChange={(e) => setStage(parseInt(e.target.value))}
+              onChange={(e) => {
+                setStage(parseInt(e.target.value));
+                setAfterSortOrder(null); // position belongs to the old stage
+              }}
               className="border border-(--cl-base) rounded p-2"
             >
               <option value={1}>Listing</option>
@@ -188,11 +191,13 @@ function AddTaskModal({
                 className="border border-(--cl-base) rounded p-2"
               >
                 <option value="">At the end</option>
-                {tasks.map((t) => (
-                  <option key={t.id} value={t.sort_order}>
-                    After: {t.title}
-                  </option>
-                ))}
+                {tasks
+                  .filter((t) => t.stage === stage)
+                  .map((t) => (
+                    <option key={t.id} value={t.sort_order}>
+                      After: {t.title}
+                    </option>
+                  ))}
               </select>
             ) : (
               <div className="flex items-center justify-center gap-3">
